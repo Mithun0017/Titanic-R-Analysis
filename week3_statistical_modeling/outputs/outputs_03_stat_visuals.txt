@@ -1,0 +1,24 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+null device 
+          1 
+Saved: 01_qqplots_normality.png
+
+Attaching package: 'gridExtra'
+
+The following object is masked from 'package:dplyr':
+
+    combine
+
+null device 
+          1 
+Saved: 02_boxplots_ttest_support.png

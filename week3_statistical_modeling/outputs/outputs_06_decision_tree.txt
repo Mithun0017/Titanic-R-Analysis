@@ -1,0 +1,102 @@
+Loading required package: ggplot2
+Loading required package: lattice
+Type 'citation("pROC")' for a citation.
+
+Attaching package: 'pROC'
+
+The following objects are masked from 'package:stats':
+
+    cov, smooth, var
+
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+=== Complexity Parameter (cp) Table ===
+           CP nsplit rel error    xerror       xstd
+1 0.459854015      0 1.0000000 1.0000000 0.04742441
+2 0.027372263      1 0.5401460 0.5401460 0.03953115
+3 0.021897810      3 0.4854015 0.5218978 0.03902891
+4 0.014598540      4 0.4635036 0.5218978 0.03902891
+5 0.010948905      9 0.3905109 0.5036496 0.03850801
+6 0.007299270     11 0.3686131 0.4854015 0.03796769
+7 0.005474453     14 0.3467153 0.4708029 0.03752089
+8 0.001000000     16 0.3357664 0.4890511 0.03807735
+
+Minimum xerror cp: 0.005474453 | 1-SE rule cp selected: 0.01094891 
+null device 
+          1 
+Saved: 07_decision_tree.png
+
+=== Decision Tree Variable Importance ===
+        Sex Fare_capped      Pclass         Age    HasCabin       Parch 
+ 104.633311   42.628855   32.818522   27.724905   24.156865   14.489264 
+   Embarked       SibSp 
+   5.621178    4.601511 
+null device 
+          1 
+Saved: 08_tree_variable_importance.png
+
+=== Decision Tree Confusion Matrix (Test Set) ===
+Confusion Matrix and Statistics
+
+          Reference
+Prediction Died Survived
+  Died      100       27
+  Survived    9       41
+                                          
+               Accuracy : 0.7966          
+                 95% CI : (0.7297, 0.8533)
+    No Information Rate : 0.6158          
+    P-Value [Acc > NIR] : 1.87e-07        
+                                          
+                  Kappa : 0.5476          
+                                          
+ Mcnemar's Test P-Value : 0.004607        
+                                          
+            Sensitivity : 0.6029          
+            Specificity : 0.9174          
+         Pos Pred Value : 0.8200          
+         Neg Pred Value : 0.7874          
+             Prevalence : 0.3842          
+         Detection Rate : 0.2316          
+   Detection Prevalence : 0.2825          
+      Balanced Accuracy : 0.7602          
+                                          
+       'Positive' Class : Survived        
+                                          
+Setting direction: controls < cases
+
+Decision Tree Test AUC: 0.8191 
+
+=== Decision Tree 10-fold CV Results (across cp values) ===
+           cp  Accuracy     Kappa AccuracySD    KappaSD
+1  0.00000000 0.8138302 0.6032367 0.04949470 0.10784893
+2  0.05109489 0.7927621 0.5546310 0.02580120 0.06223877
+3  0.10218978 0.7927621 0.5546310 0.02580120 0.06223877
+4  0.15328467 0.7927621 0.5546310 0.02580120 0.06223877
+5  0.20437956 0.7927621 0.5546310 0.02580120 0.06223877
+6  0.25547445 0.7927621 0.5546310 0.02580120 0.06223877
+7  0.30656934 0.7927621 0.5546310 0.02580120 0.06223877
+8  0.35766423 0.7927621 0.5546310 0.02580120 0.06223877
+9  0.40875912 0.7927621 0.5546310 0.02580120 0.06223877
+10 0.45985401 0.6764085 0.1959973 0.07732117 0.25375726
+
+Best cp chosen by caret: 0 
+Mean CV Accuracy at best cp: 0.8138 
+Setting direction: controls < cases
+
+=== FINAL MODEL COMPARISON (Test Set) ===
+               Model  Accuracy Precision    Recall        F1       AUC
+ Logistic Regression 0.7909605 0.7627119 0.6617647 0.7086614 0.8354695
+       Decision Tree 0.7966102 0.8200000 0.6029412 0.6949153 0.8190772
+null device 
+          1 
+Saved: 09_roc_comparison.png

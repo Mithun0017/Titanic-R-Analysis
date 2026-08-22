@@ -1,0 +1,148 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Loading required package: ggplot2
+Loading required package: lattice
+Type 'citation("pROC")' for a citation.
+
+Attaching package: 'pROC'
+
+The following objects are masked from 'package:stats':
+
+    cov, smooth, var
+
+Loading required package: carData
+
+Attaching package: 'car'
+
+The following object is masked from 'package:dplyr':
+
+    recode
+
+Training set size: 714 | Test set size: 177 
+
+Training set class balance:
+
+    Died Survived 
+    61.6     38.4 
+Test set class balance:
+
+    Died Survived 
+    61.6     38.4 
+
+=== Logistic Regression Summary ===
+
+Call:
+glm(formula = logit_formula, family = binomial(link = "logit"), 
+    data = train_data)
+
+Coefficients:
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  4.438208   0.840706   5.279 1.30e-07 ***
+Pclass      -0.823296   0.228272  -3.607  0.00031 ***
+Sexmale     -2.755903   0.228460 -12.063  < 2e-16 ***
+Age         -0.047410   0.009586  -4.946 7.59e-07 ***
+SibSp       -0.366366   0.144938  -2.528  0.01148 *  
+Parch       -0.186404   0.137107  -1.360  0.17397    
+Fare_capped  0.011214   0.009025   1.243  0.21403    
+EmbarkedQ   -0.309072   0.436684  -0.708  0.47909    
+EmbarkedS   -0.260676   0.267027  -0.976  0.32896    
+HasCabin     0.717559   0.335269   2.140  0.03233 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 950.86  on 713  degrees of freedom
+Residual deviance: 610.29  on 704  degrees of freedom
+AIC: 630.29
+
+Number of Fisher Scoring iterations: 5
+
+
+=== Odds Ratios (exp(coef)) with 95% CI ===
+Waiting for profiling to be done...
+            OddsRatio  2.5 %  97.5 %
+(Intercept)    84.623 16.651 451.587
+Pclass          0.439  0.280   0.686
+Sexmale         0.064  0.040   0.098
+Age             0.954  0.936   0.971
+SibSp           0.693  0.515   0.911
+Parch           0.830  0.628   1.079
+Fare_capped     1.011  0.993   1.029
+EmbarkedQ       0.734  0.310   1.720
+EmbarkedS       0.771  0.457   1.305
+HasCabin        2.049  1.068   3.984
+
+=== Model Fit ===
+Null deviance: 950.86 on 713 df
+Residual deviance: 610.29 on 704 df
+AIC: 630.29 
+McFadden's Pseudo R-squared: 0.3582 
+
+=== Variance Inflation Factors (multicollinearity check) ===
+                GVIF Df GVIF^(1/(2*Df))
+Pclass      3.571257  1        1.889777
+Sex         1.219094  1        1.104126
+Age         1.483631  1        1.218044
+SibSp       1.485659  1        1.218876
+Parch       1.344940  1        1.159716
+Fare_capped 2.883374  1        1.698050
+Embarked    1.197530  2        1.046096
+HasCabin    1.999969  1        1.414203
+Rule of thumb: VIF > 5 (some use 10) signals problematic multicollinearity. All values are well below that.
+
+=== 10-Fold Cross-Validation (on training data) ===
+Generalized Linear Model 
+
+714 samples
+  8 predictor
+  2 classes: 'Died', 'Survived' 
+
+No pre-processing
+Resampling: Cross-Validated (10 fold) 
+Summary of sample sizes: 643, 643, 642, 643, 643, 643, ... 
+Resampling results:
+
+  ROC        Sens       Spec     
+  0.8627646  0.8545455  0.7194444
+
+
+Per-fold resampled results:
+         ROC      Sens      Spec Resample
+1  0.9301347 0.9545455 0.6666667   Fold01
+2  0.8320707 0.8863636 0.6296296   Fold02
+3  0.8563312 0.8181818 0.7857143   Fold03
+4  0.8762626 0.8181818 0.8518519   Fold04
+5  0.8981481 0.8409091 0.7777778   Fold05
+6  0.9027778 0.8181818 0.8888889   Fold06
+7  0.8035714 0.8863636 0.5714286   Fold07
+8  0.8619529 0.8636364 0.6296296   Fold08
+9  0.8392857 0.9318182 0.6428571   Fold09
+10 0.8271104 0.7272727 0.7500000   Fold10
+
+Mean CV Accuracy proxy (ROC-based) - see 'ROC' column above for per-fold discrimination.
+
+10-fold CV Accuracy summary:
+    Accuracy     Kappa Resample
+1  0.8450704 0.6539654   Fold01
+2  0.7887324 0.5351375   Fold02
+3  0.8055556 0.5961538   Fold03
+4  0.8309859 0.6513912   Fold04
+5  0.8169014 0.6142917   Fold05
+6  0.8450704 0.6826493   Fold06
+7  0.7638889 0.4795918   Fold07
+8  0.7746479 0.5077990   Fold08
+9  0.8194444 0.6020408   Fold09
+10 0.7361111 0.4622642   Fold10
+Mean CV Accuracy: 0.8026 | SD: 0.0362 
+
+Saved model object and train/test splits for downstream evaluation.

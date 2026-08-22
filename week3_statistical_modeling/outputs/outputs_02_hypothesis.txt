@@ -1,0 +1,183 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Loading required package: carData
+
+Attaching package: 'car'
+
+The following object is masked from 'package:dplyr':
+
+    recode
+
+Loading required package: zoo
+
+Attaching package: 'zoo'
+
+The following objects are masked from 'package:base':
+
+    as.Date, as.Date.numeric
+
+=== 2.1 NORMALITY TESTS (Shapiro-Wilk) ===
+H0: the variable is normally distributed | Ha: it is not
+
+Age:
+
+	Shapiro-Wilk normality test
+
+data:  model_df$Age
+W = 0.96548, p-value = 1.118e-13
+
+
+Fare_capped:
+
+	Shapiro-Wilk normality test
+
+data:  model_df$Fare_capped
+W = 0.7871, p-value < 2.2e-16
+
+
+Interpretation: both p-values are far below 0.05, so we reject H0 for both variables - Age and Fare_capped are NOT normally distributed. This rules out tests that assume normality (e.g. a standard independent-samples t-test's strictest assumption) and motivates checking non-parametric alternatives alongside the parametric ones below.
+
+=== 2.2 HYPOTHESIS TEST 1: Age vs Survival ===
+H0: mean Age is equal for survivors and non-survivors
+Ha: mean Age differs between survivors and non-survivors
+
+Levene's test for equal variances (Age):
+Levene's Test for Homogeneity of Variance (center = median)
+       Df F value  Pr(>F)  
+group   1  5.2188 0.02258 *
+      889                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Welch Two-Sample t-test (Age by Survival):
+
+	Welch Two Sample t-test
+
+data:  Age by Survived_label
+t = 1.7432, df = 675.11, p-value = 0.08175
+alternative hypothesis: true difference in means between group Died and group Survived is not equal to 0
+95 percent confidence interval:
+ -0.2058134  3.4638548
+sample estimates:
+    mean in group Died mean in group Survived 
+              29.73770               28.10868 
+
+
+Wilcoxon rank-sum test (non-parametric alternative):
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  Age by Survived_label
+W = 98172, p-value = 0.25
+alternative hypothesis: true location shift is not equal to 0
+
+
+Interpretation: the t-test p-value is 0.08175 - with alpha = 0.05, this is not statistically significant . The Wilcoxon test agrees in direction and significance, confirming the result is not an artifact of Age's non-normal distribution. Survivors' mean age ( 28.1 ) is slightly lower than non-survivors' ( 29.7 ), though the effect size is modest.
+
+=== 2.3 HYPOTHESIS TEST 2: Fare vs Survival ===
+H0: mean Fare is equal for survivors and non-survivors
+Ha: mean Fare differs between survivors and non-survivors
+
+Levene's test for equal variances (Fare_capped):
+Levene's Test for Homogeneity of Variance (center = median)
+       Df F value    Pr(>F)    
+group   1  57.046 1.056e-13 ***
+      889                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Welch Two-Sample t-test (Fare_capped by Survival):
+
+	Welch Two Sample t-test
+
+data:  Fare_capped by Survived_label
+t = -9.3659, df = 581.03, p-value < 2.2e-16
+alternative hypothesis: true difference in means between group Died and group Survived is not equal to 0
+95 percent confidence interval:
+ -16.16317 -10.55936
+sample estimates:
+    mean in group Died mean in group Survived 
+              18.91825               32.27951 
+
+
+Interpretation: p-value = < 2.2e-16 - highly significant. Survivors paid a notably higher average capped fare ( 32.28 ) than non-survivors ( 18.92 ), consistent with the class-based survival advantage seen in Weeks 1-2.
+
+=== 2.4 CHI-SQUARE TESTS OF INDEPENDENCE ===
+H0: the categorical variable and Survival are independent
+Ha: the categorical variable and Survival are NOT independent (associated)
+
+Sex x Survival:
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  table(model_df$Sex, model_df$Survived_label)
+X-squared = 260.72, df = 1, p-value < 2.2e-16
+
+
+Pclass x Survival:
+
+	Pearson's Chi-squared test
+
+data:  table(model_df$Pclass_label, model_df$Survived_label)
+X-squared = 102.89, df = 2, p-value < 2.2e-16
+
+
+Embarked x Survival:
+
+	Pearson's Chi-squared test
+
+data:  table(model_df$Embarked, model_df$Survived_label)
+X-squared = 25.964, df = 2, p-value = 2.301e-06
+
+
+HasCabin x Survival:
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  table(model_df$HasCabin, model_df$Survived_label)
+X-squared = 87.941, df = 1, p-value < 2.2e-16
+
+
+Interpretation: all four chi-square tests return p-values far below 0.05, so we reject H0 in every case - Sex, Pclass, Embarked, and HasCabin are all statistically significantly associated with survival. Sex shows the largest chi-square statistic ( 260.7 ), reinforcing it as the strongest categorical predictor, consistent with the correlation analysis from Week 1.
+
+=== 2.5 CORRELATION TEST: Age vs Fare_capped ===
+H0: true correlation is 0 | Ha: true correlation is not 0
+
+
+	Pearson's product-moment correlation
+
+data:  model_df$Age and model_df$Fare_capped
+t = 5.4368, df = 889, p-value = 7.012e-08
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.1150637 0.2422093
+sample estimates:
+      cor 
+0.1793855 
+
+Warning message:
+In cor.test.default(model_df$Age, model_df$Fare_capped, method = "spearman") :
+  Cannot compute exact p-value with ties
+
+Spearman rank correlation (robust to non-normality):
+
+	Spearman's rank correlation rho
+
+data:  model_df$Age and model_df$Fare_capped
+S = 97364909, p-value = 1.696e-07
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+     rho 
+0.174112 
+
+
+Interpretation: both correlation coefficients are small (Pearson r = 0.179 , Spearman rho = 0.174 ) though statistically significant due to the large sample size. In practical terms, Age and Fare are only weakly related - passengers of all ages purchased tickets across the full fare range, so multicollinearity between these two predictors is not a concern for the regression model built in the next step.

@@ -1,0 +1,17 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+null device 
+          1 
+Saved: 01_donut_survival.png
+null device 
+          1 
+Saved: 02_grouped_bar_sex_class.png

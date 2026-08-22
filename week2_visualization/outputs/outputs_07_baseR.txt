@@ -1,0 +1,19 @@
+Contingency table (Class x Survival) used for the mosaic plot:
+     
+      Died Survived
+  1st   80      136
+  2nd   97       87
+  3rd  372      119
+null device 
+          1 
+Saved: 10_baseR_mosaic_class_survival.png
+
+Contingency table (Embarked x Class) used for the barplot:
+   
+    1st 2nd 3rd
+  C  85  17  66
+  Q   2   3  72
+  S 129 164 353
+null device 
+          1 
+Saved: 11_baseR_barplot_embarked_class.png

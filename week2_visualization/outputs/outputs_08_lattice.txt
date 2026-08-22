@@ -1,0 +1,6 @@
+null device 
+          1 
+Saved: 12_lattice_trellis_age_fare.png
+null device 
+          1 
+Saved: 13_lattice_bwplot_fare_class_sex.png

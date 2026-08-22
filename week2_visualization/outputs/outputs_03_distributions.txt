@@ -1,0 +1,17 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+null device 
+          1 
+Saved: 03_histogram_age_survival.png
+null device 
+          1 
+Saved: 04_density_fare_class.png

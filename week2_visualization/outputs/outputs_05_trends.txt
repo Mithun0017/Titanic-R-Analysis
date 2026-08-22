@@ -1,0 +1,42 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Survival rate by age bin:
+# A tibble: 7 x 3
+  AgeBin SurvivalRate     n
+  <fct>         <dbl> <int>
+1 0-5            70.5    44
+2 6-12           36      25
+3 13-18          42.9    70
+4 19-30          32.1   417
+5 31-45          43.1   232
+6 46-60          40.7    81
+7 60+            22.7    22
+null device 
+          1 
+Saved: 07_line_survival_by_age_bin.png
+
+Survival rate by family size:
+# A tibble: 9 x 3
+  FamilySize SurvivalRate     n
+       <int>        <dbl> <int>
+1          1         30.4   537
+2          2         55.3   161
+3          3         57.8   102
+4          4         72.4    29
+5          5         20      15
+6          6         13.6    22
+7          7         33.3    12
+8          8          0       6
+9         11          0       7
+null device 
+          1 
+Saved: 08_line_survival_by_family_size.png

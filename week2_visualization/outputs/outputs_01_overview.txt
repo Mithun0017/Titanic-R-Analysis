@@ -1,0 +1,33 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Dataset dimensions:
+[1] 891  26
+
+Key variables used for this week's visualizations:
+[1] "Survived_label" "Pclass_label"   "Sex"            "Age"           
+[5] "Fare_capped"    "Embarked"       "FamilySize"    
+
+Quick summary of key variables:
+      Age         Fare_capped      FamilySize    
+ Min.   : 0.42   Min.   : 0.00   Min.   : 1.000  
+ 1st Qu.:21.50   1st Qu.: 7.91   1st Qu.: 1.000  
+ Median :26.00   Median :14.45   Median : 1.000  
+ Mean   :29.11   Mean   :24.05   Mean   : 1.905  
+ 3rd Qu.:36.00   3rd Qu.:31.00   3rd Qu.: 2.000  
+ Max.   :80.00   Max.   :65.63   Max.   :11.000  
+
+FamilySize distribution:
+
+  1   2   3   4   5   6   7   8  11 
+537 161 102  29  15  22  12   6   7 
+
+Saved working copy with FamilySize added: titanic_wk2.csv

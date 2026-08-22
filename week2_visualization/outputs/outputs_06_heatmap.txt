@@ -1,0 +1,24 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Survival rate by class and sex (used for heatmap):
+# A tibble: 6 x 4
+  Pclass_label Sex    SurvivalRate     n
+  <ord>        <chr>         <dbl> <int>
+1 1st          female         96.8    94
+2 1st          male           36.9   122
+3 2nd          female         92.1    76
+4 2nd          male           15.7   108
+5 3rd          female         50     144
+6 3rd          male           13.5   347
+null device 
+          1 
+Saved: 09_heatmap_class_sex.png

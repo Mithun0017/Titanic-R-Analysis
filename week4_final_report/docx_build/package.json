@@ -1,0 +1,12 @@
+{
+  "name": "titanic-final-report-builder",
+  "version": "1.0.0",
+  "description": "Assembles the Week 4 comprehensive final report (.docx) from the Titanic R analysis project.",
+  "main": "assemble.js",
+  "scripts": {
+    "build": "node assemble.js"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

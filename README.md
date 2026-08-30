@@ -128,14 +128,12 @@ All random processes use a fixed seed (`set.seed(123)`). Each week's cleaned out
 ## 👤 Author
 
 **Mithun**
-B.Tech CSE Student, SRM Institute of Science and Technology (SRM IST), Chennai
-📍 Mumbai, India
 
 [![GitHub](https://img.shields.io/badge/GitHub-Mithun0017-181717?logo=github&logoColor=white)](https://github.com/Mithun0017)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mithun0017-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/Mithun0017)
 [![Email](https://img.shields.io/badge/Email-mithun0017%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:mithun0017@gmail.com)
 
-*Building a multidisciplinary technical portfolio across AI/ML, data science, cloud, and full-stack development.*
+*Building a multidisciplinary technical portfolio across various domains.*
 
 ---
 
